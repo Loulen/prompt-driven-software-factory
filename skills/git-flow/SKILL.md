@@ -20,7 +20,7 @@ Business / technical backlogs: see `docs/agents/business-backlog.md` and
 
 ## Workflow
 
-We speak of MR/PR (depending on the technical backlog, see `docs/agents/issue-tracker.md`). On the git side:
+We speak of MR/PR (depending on the technical backlog, see `docs/agents/issue-tracker.md`). Every question this flow puts to the user (which story a dev ties to, approval of a cleanup or of a new placement) goes through your harness's **native question tool** if it has one (a pick-list the user answers without typing), with your recommended answer as the first option, flagged as such; with no such tool, or when the question doesn't fit it, ask in plain text. On the git side:
 
 - **New dev**: from up-to-date `develop` -> `feature/<ticket-ref>-<slug>`; or, if the dev implements a sub-ticket of a grilled business story, from `integration/*` -> `feature/<ticket-ref>-<slug>`. Unless stated otherwise, it ties to one or more business stories (-> technical tickets); if none is known, ask.
 - **Business story (integration branch)**: `grill-with-docs` creates `integration/<business-ref>-<slug>` from up-to-date `develop` (named after the business story, *before* `/to-spec`) and writes its grilling output there. `/to-spec` then creates the spec, then `/to-tickets` pushes the integration branch and creates the sub-tickets **based on it**. `ready-for-agent` sub-tickets PR -> `integration/*` and **auto-merge** once the **local check is green** (project build + tests + the **FP** green via `/agentic-tests`, no blocking finding). Keep the integration branch in sync with `develop` (it is long-lived); once it merges to `develop`, **delete it** (see *Cleanup*).

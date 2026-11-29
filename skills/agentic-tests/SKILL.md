@@ -35,7 +35,7 @@ Assume no framework, no ports, no seeding tool: discover how to reach the surfac
 | else, on an `integration/*` branch with an open integration→develop MR | **HP** |
 | else (on a `feature/*`) | **FP** — the current ticket |
 
-When ambiguous (on `develop`/`main`, no argument), ask which mode to run.
+When ambiguous (on `develop`/`main`, no argument), ask which mode to run — through your harness's **native question tool** if it has one (a pick-list the user answers without typing), `FP` and `HP` as options, your recommended one first and flagged as such; with no such tool, ask in plain text.
 
 ## 2. Shared prerequisites
 

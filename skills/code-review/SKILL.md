@@ -20,6 +20,8 @@ The issue tracker should have been wired by setup. If `docs/agents/issue-tracker
 
 Whatever the user said is the fixed point — a commit SHA, branch name, tag, `develop`, `HEAD~5`, etc. If they didn't specify one, ask for it.
 
+Whenever this review asks the user something (the fixed point here, the spec location in step 2), ask through your harness's **native question tool** if it has one (a pick-list the user answers without typing), with the candidates you found (likely base branches, likely spec files) as options and your recommended one first, flagged as such; with no such tool, or when the question doesn't fit it, ask in plain text.
+
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here — not inside two parallel subagents.

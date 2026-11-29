@@ -25,7 +25,10 @@ Every check below has the **same shape**, so read the shape once and apply it to
 2. **Report** — `✅ pass` / `❌ fail` / `➖ n/a`, one line, with the concrete evidence (the command
    output or the missing file).
 3. **Offer** — for a fail, name the smallest fix and offer to do it now (create the label, the
-   branch, the file…). Wait for a go-ahead before any write.
+   branch, the file…). Wait for a go-ahead before any write. Ask for it through your harness's
+   **native question tool** if it has one (a pick-list the user answers without typing), the fix as
+   the first option, flagged as recommended; with no such tool, or when the question doesn't fit
+   it, ask in plain text. The same goes for every other question a check puts to the person.
 4. **Signpost** — say which skill owns this piece, so the person knows where a deeper fix lives.
 
 Run the checks in order, then close with the **summary** (§11). Collect findings as you go; don't

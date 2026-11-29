@@ -19,7 +19,7 @@ Use **subagents if available** — each role gets its own context so they don't 
 
 ## The loop
 
-1. **Slice.** Pick the next vertical slice of the spec/ticket. Confirm the seams to test with the user.
+1. **Slice.** Pick the next vertical slice of the spec/ticket. Confirm the seams to test with the user — through your harness's **native question tool** if it has one (a pick-list the user answers without typing), your proposed seams as the first option, flagged as recommended; with no such tool, or when the question doesn't fit it, ask in plain text.
 2. **Build it test-first.** Run `/tdd` for the slice: one failing test at a seam → minimal code to pass → repeat. Run typechecking and the affected test files continuously as you go.
 3. **Repeat** slices until the spec/ticket is implemented, then run the **full test suite** once.
 4. **Review, independently.** Run `/code-review` on the diff since the branch point, with the spec/ticket as the Spec axis input. Fold non-blocking findings in or note them; a **blocking** finding sends you back to step 2.

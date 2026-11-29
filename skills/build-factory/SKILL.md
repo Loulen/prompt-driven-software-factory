@@ -28,6 +28,12 @@ decision opens with a **short framing** (which skills it affects, their role), *
 One decision at a time; wait for the answer before the next. The person learns the factory by
 assembling it.
 
+The framing (and any draft to approve) stays in text; the question itself goes through your
+harness's **native question tool** if it has one (a pick-list the user answers without typing),
+with your recommended answer as the first option, flagged as such. With no such tool, or when the
+question doesn't fit it, ask in plain text. This holds for every question below (the mode verdict,
+each wiring decision, every "confirm, then write").
+
 ## 0. Detect state, pick the mode
 
 Before anything, look at what already exists (assume nothing) and self-locate — **guided, not
