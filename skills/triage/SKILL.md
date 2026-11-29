@@ -72,6 +72,8 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request — including whether it's already implemented. Wait for direction.
 
+   Whenever triage asks the maintainer something (this direction, a conflicting state role, an unusual transition, a confirmation before acting, whether to write an agent brief), ask through your harness's **native question tool** if it has one (a pick-list the user answers without typing), with your recommendation as the first option, flagged as such; with no such tool, or when the question doesn't fit it, ask in plain text.
+
 3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims — check it out, run the relevant tests or commands. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
 
 4. **Grill (if needed).** If the request needs fleshing out, invoke the **grilling** and **domain-modeling** support skills (both model-invoked, reach them with the Skill tool) — grill it into shape one round of questions at a time, sharpening domain terms and updating `CONTEXT.md`/ADRs inline as decisions land.

@@ -25,7 +25,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 **Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything — agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
-Ask: "What's the public interface, and which seams should we test?"
+Ask: "What's the public interface, and which seams should we test?" Ask through your harness's **native question tool** if it has one (a pick-list the user answers without typing), with your proposed seam list as the first option, flagged as recommended; with no such tool, or when the question doesn't fit it, ask in plain text.
 
 When the shape of that interface is itself in question — how deep the module is, where the seam belongs, what the interface should expose — reach the **codebase-design** skill (model-invoked, so call it with the Skill tool) for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage, and locality terms — a reference to consult, not a session to run.
 

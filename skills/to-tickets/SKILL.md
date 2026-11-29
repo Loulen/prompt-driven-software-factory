@@ -53,6 +53,8 @@ Ask the user:
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
+Ask them as one round through your harness's **native question tool** if it has one (a pick-list the user answers without typing): one entry per question, your recommended answer as the first option, flagged as such. With no such tool, or when a question doesn't fit it, ask that question in plain text.
+
 Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets to the configured tracker
