@@ -265,7 +265,7 @@ prompt-driven-factory/
     ├── code-review/                ← revue à deux axes
     ├── codebase-design/            ← modules profonds (+ DEEPENING, DESIGN-IT-TWICE)
     ├── tdd/                        ← (+ tests, mocking)
-    ├── agentic-tests/              ← (+ SCENARIO-FORMAT)
+    ├── agentic-tests/              ← (+ SCENARIO-FORMAT, BROWSER-RECIPES)
     └── git-flow/
 ```
 
