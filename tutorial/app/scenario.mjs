@@ -19,7 +19,7 @@ export const SCREENS = ['shell', 'harness'];
 export const EFFECTS = ['ide', 'harness', 'shell', 'help', 'clear', 'test'];
 
 // Typical values of the coach placeholders, to lint the lengths as the learner will see them.
-export const SAMPLE_VARS = { ws: '~/pdsf-tutorial/blackbelt', skills: '16', files: '10', adrs: '3', commits: '3', ide: 'VS Code', n: '1', total: '2', pick: '1', name: '/build-factory', tests: '43', pass: '43', fail: '0', fresh: '13' };
+export const SAMPLE_VARS = { ws: '~/pdsf-tutorial/blackbelt', skills: '17', files: '10', adrs: '3', commits: '3', ide: 'VS Code', n: '1', total: '2', pick: '1', name: '/build-factory', tests: '43', pass: '43', fail: '0', fresh: '13' };
 
 // The app's own coach texts (scenario.texts): the ones shown in the coach band.
 export const COACH_TEXTS = ['asking', 'almost', 'needHarness', 'needShell', 'leftHarness', 'stuck', 'checkFailed'];
