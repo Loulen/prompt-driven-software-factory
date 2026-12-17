@@ -55,7 +55,8 @@ python3 <skill>/scripts/annotate.py step-1.png --spec step-1.json --out step-1-a
 Record the journey while you drive it, one chapter per step, then encode it.
 
 ```bash
-timeout 60 playwright-cli video-start journey.webm
+timeout 60 playwright-cli resize 1280 800             # fix the viewport first
+timeout 60 playwright-cli video-start journey.webm --size 1280x800   # same size as the viewport
 timeout 60 playwright-cli video-show-actions          # callouts naming each action, on the video
 timeout 60 playwright-cli video-chapter "1. Open the board"
 #   ... drive step 1 ...
@@ -66,6 +67,9 @@ python3 <skill>/scripts/walkthrough.py --video journey.webm --ref PROJ-12 \
   --title "Overdue badge" --out walkthrough.gif
 ```
 
+- Give `video-start` the viewport's size with `--size <width>x<height>`. Without it the video is
+  fitted into 800×800: a 16:10 viewport leaves a grey band on the side and the text, scaled back
+  up to `--width`, turns blurry.
 - `video-chapter` per step of the journey (Feature Path step, scenario step), named like it.
 - The script shortens still stretches (a wait keeps a short pause, not its full length), scales to
   `--width` (960) at `--fps` (10), draws the `ref · title` banner, holds the last frame
