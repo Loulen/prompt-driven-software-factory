@@ -235,6 +235,7 @@ Les enjeux derrière ces choix :
 | **`codebase-design`** | Vocabulaire partagé pour concevoir des **modules profonds** (interfaces, seams, testabilité, navigabilité). |
 | **`tdd`** | Red / Green sur les niveaux bas de la pyramide, aux seams convenus (le refactoring relève de la revue). |
 | **`agentic-tests`** | Pilote le **système réel qui tourne** par sa **surface primaire** (UI / CLI via tmux / warehouse), la couche QA au-dessus des tests end-to-end ; joue *Feature Path* ou *Happy Paths*. |
+| **`walkthrough-capture`** | Preuve visuelle : captures annotées (cadres, flèches, numéros, légende), **GIF enregistré** du vrai parcours avec bandeau du ticket, *proof card* d'une commande pour un travail sans interface ; police DejaVu embarquée. Sert `agentic-tests`. |
 | **`git-flow`** | Modèle de branches et gates de merge (`integration/*`, auto-merge des sous-tickets, merges `develop` / `main` humains) ; check de position avant dev. |
 
 ## Structure du dépôt
@@ -249,6 +250,7 @@ prompt-driven-factory/
 │   ├── test-scenarios/             ← Happy Paths (≤ 3)
 │   └── assets/                     ← schémas de la méthode
 ├── .claude-plugin/                 ← canal plugin (marketplace.json, plugin.json)
+├── test/                           ← tests des scripts de skills (jamais installés)
 ├── tutorial/                       ← le tutoriel (script d'entrée, app terminal, scénario + enregistrements, fixture blackbelt-lite) — jamais installé
 └── skills/
     ├── build-factory/              ← amorçage (backlogs, triage, issue-tracker-{github,gitlab,local}…)
@@ -266,6 +268,7 @@ prompt-driven-factory/
     ├── codebase-design/            ← modules profonds (+ DEEPENING, DESIGN-IT-TWICE)
     ├── tdd/                        ← (+ tests, mocking)
     ├── agentic-tests/              ← (+ SCENARIO-FORMAT, BROWSER-RECIPES)
+    ├── walkthrough-capture/        ← captures annotées, GIF enregistré, proof card (+ scripts, fonts)
     └── git-flow/
 ```
 

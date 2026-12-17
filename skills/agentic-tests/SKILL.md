@@ -87,7 +87,9 @@ The agent **never merges** into `develop`: it runs, reports, and proposes the HP
 
 ## 6. Report format
 
-For each journey: `✅ / ❌ <id or ticket> — <title>`, the failing steps, then:
+For each journey: `✅ / ❌ <id or ticket> — <title>`, the failing steps. Visual evidence (annotated
+screenshots, a walkthrough GIF recorded from the journey, a proof card when there is no user
+interface): use the `walkthrough-capture` skill. Then:
 
 ```
 ## Findings

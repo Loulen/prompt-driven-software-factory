@@ -83,9 +83,9 @@ for _s in install scaffold context verify; do
   assert "the $_s check passes" grep -q "check $_s: .* all pass" "$TMP/journey.log"
 done
 assert_out "$TMP/journey.log" "PDSF installer · "
-assert_out "$TMP/journey.log" "✓ 16 skills → .agents/skills"
+assert_out "$TMP/journey.log" "✓ 17 skills → .agents/skills"
 assert_out "$TMP/journey.log" "[screen: claude · simulated]"
-assert_out "$TMP/journey.log" "PDSF skills (16 · .claude/skills)"
+assert_out "$TMP/journey.log" "PDSF skills (17 · .claude/skills)"
 assert_out "$TMP/journey.log" "/build-factory    wire the backlogs"
 assert_out "$TMP/journey.log" "The agent is asking you a question (1/2)."
 assert_out "$TMP/journey.log" "❯ 1. business-backlog/ — markdown files (found in the repo)"
@@ -103,7 +103,7 @@ assert_out "$TMP/journey.log" "[ q quit  ·  r restart ]"
 assert_out "$TMP/journey.log" "curl -fsSL https://raw.githubusercontent.com/Loulen/prompt-driven-software-factory/main/install.sh | sh"
 assert "the workspace is a git repo, on the story's integration branch (the bonus)" test "$(git -C "$WS" symbolic-ref --short HEAD)" = integration/BELT-US-1-submit-belt-for-validation
 assert "main holds the fixture's initial commit only" test "$(git -C "$WS" log --format=%s main)" = "Blackbelt (lite): initial commit"
-assert "develop: install, scaffold, context — committed for real" test "$(git -C "$WS" log --format=%s main..develop | tr '\n' '~')" = "Bootstrap project context: glossary + foundational ADRs~Wire the agentic factory: ports, method constants, scaffold~Install PDSF 0.7.4~"
+assert "develop: install, scaffold, context — committed for real" test "$(git -C "$WS" log --format=%s main..develop | tr '\n' '~')" = "Bootstrap project context: glossary + foundational ADRs~Wire the agentic factory: ports, method constants, scaffold~Install PDSF 0.8.0~"
 assert "the skills and AGENTS.md are in the workspace" sh -c "[ -f '$WS/.agents/skills/build-factory/SKILL.md' ] && grep -q 'PDSF:BEGIN' '$WS/AGENTS.md'"
 assert "the .claude overlay: symlinks only" sh -c "[ \"\$(readlink '$WS/.claude/skills')\" = ../.agents/skills ] && [ \"\$(readlink '$WS/CLAUDE.md')\" = AGENTS.md ]"
 assert "the ports are in docs/agents/" test -f "$WS/docs/agents/issue-tracker.md"
@@ -382,7 +382,7 @@ export PDSF_TUTO_SRC="$REPO" PDSF_TUTO_WORKSPACE="$TMP/ws-check"
 assert_not "the install check fails before the install" tuto_run_check "$SCEN/01-build-the-factory/01-install"
 tuto_run_action "$SCEN/01-build-the-factory/01-install" >"$TMP/install-action.log" 2>&1
 assert "the install action runs install.sh for real and commits" test $? -eq 0
-assert_out "$TMP/install-action.log" "@var skills=16"
+assert_out "$TMP/install-action.log" "@var skills=17"
 assert "the install check passes after it" tuto_run_check "$SCEN/01-build-the-factory/01-install"
 tuto_run_action "$SCEN/01-build-the-factory/01-install" >/dev/null 2>&1
 assert "the install action is idempotent (a resumed install)" test $? -eq 0
