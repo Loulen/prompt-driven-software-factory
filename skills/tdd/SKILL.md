@@ -1,5 +1,4 @@
 ---
-name: tdd
 description: Test-driven development. Use when the user or an orchestrating skill wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants tests at pre-agreed seams.
 ---
 
