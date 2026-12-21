@@ -59,11 +59,25 @@ Throwaway — it lives and dies with the ticket.
 A curated, cross-cutting journey (**at most 3**) under `docs/test-scenarios/`, run and reported at
 the integration → develop merge.
 
+**Verification level**:
+One of three named depths of the automated checks a repo runs below the agentic tests:
+**UNIT** (what the diff touches, while implementing), **INTEGRATION** (what the diff can break,
+once per ticket on its final SHA), **FULL** (everything, once per story before the merge to the
+main branch). Pipelines and skills name the level, never a command: each repo's
+`docs/agents/git-flow.md` maps a level to its command and says where it runs (locally or in the
+CI of the PR) (ADR-0007).
+_Avoid_: gate, scoped, fast (former core make targets)
+
 ### Branching
 
 **Integration branch**:
 `integration/<business-ref>-<slug>`, one per business story, named after the business item. Holds
 the grilling output and accumulates the story's sub-tickets before a human merge to `develop`.
+
+**Changelog fragment**:
+`changelog.d/<ticket>-<slug>.md`, written by a ticket instead of the changelog itself: the semver
+level it asks for, then its entry. The release step on the main branch assembles the fragments
+into the version's entry, so two branches never edit the same lines.
 
 ### Context layout
 
